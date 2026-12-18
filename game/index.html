@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scale &amp; Cinder — Dragon Card Duel</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="embers" aria-hidden="true"></canvas>
+<main id="stage">
+  <header id="topbar">
+    <div class="brand"><span class="brand-mark">◆</span> SCALE <span class="amp">&amp;</span> CINDER</div>
+    <div id="campaign" aria-label="Campaign progress"></div>
+    <div class="top-actions">
+      <span id="score-chip" title="Score">★ 0</span>
+      <button id="help-btn" type="button">? Rules</button>
+      <button id="sound-btn" type="button">♪ Sound on</button>
+    </div>
+  </header>
+
+  <section id="boss-zone" aria-label="Opponent">
+    <div id="boss-card">
+      <div id="boss-art" aria-hidden="true"></div>
+      <div id="boss-info">
+        <div id="boss-name">—</div>
+        <div id="boss-title">—</div>
+        <div class="hp-track"><div id="boss-hp-fill"></div><span id="boss-hp-text"></span></div>
+        <div id="boss-status"></div>
+      </div>
+      <div id="intent" title="What the dragon will do next">
+        <div class="intent-label">NEXT MOVE</div>
+        <div id="intent-icon">⚔</div>
+        <div id="intent-text">—</div>
+      </div>
+    </div>
+    <div id="boss-hand" aria-label="Opponent hand"></div>
+  </section>
+
+  <section id="arena" aria-label="Battle arena">
+    <div id="played-slot"></div>
+    <div id="banner" aria-live="polite"></div>
+    <div id="floaters" aria-hidden="true"></div>
+    <div id="log" aria-live="polite"></div>
+  </section>
+
+  <section id="hero-zone" aria-label="Your side">
+    <div id="hero-panel">
+      <div id="hero-face" aria-hidden="true">🐉</div>
+      <div id="hero-info">
+        <div id="hero-name">You · Wyrmling Keeper</div>
+        <div class="hp-track hero-track"><div id="hero-hp-fill"></div><span id="hero-hp-text"></span></div>
+        <div id="hero-status"></div>
+      </div>
+      <div id="energy" title="Energy: spend it to play cards"></div>
+    </div>
+    <div id="piles">
+      <div class="pile" id="deck-pile"><span class="pile-count" id="deck-count">0</span><span>DECK</span></div>
+      <div class="pile" id="discard-pile"><span class="pile-count" id="discard-count">0</span><span>DISCARD</span></div>
+      <button id="end-turn" type="button">End Turn ⏎</button>
+    </div>
+  </section>
+
+  <section id="hand" aria-label="Your hand"></section>
+  <footer id="hintbar">Click a card or press <b>1–5</b> to play · <b>Space</b> ends turn · same-element pairs trigger <b>Resonance</b> · beat the dragon's element for <b>+50%</b></footer>
+</main>
+
+<div id="overlay" hidden>
+  <div id="overlay-box"></div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
